@@ -414,16 +414,20 @@ async def serve(api_key: str) -> None:
                     except (asyncio.CancelledError, asyncio.TimeoutError):
                         pass
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the server."""
     import asyncio
     import os
     from dotenv import load_dotenv
-    
+
     # Load environment variables from .env file
     load_dotenv()
-    
+
     api_key = os.getenv("TAVILY_API_KEY")
     if not api_key:
         raise ValueError("TAVILY_API_KEY environment variable is required")
-        
+
     asyncio.run(serve(api_key))
+
+if __name__ == "__main__":
+    main()
